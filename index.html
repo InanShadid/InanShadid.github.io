@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inan Rahman Shadid</title>
+<meta name="claude:search" content="A personal portfolio website with a playable penalty shootout. The visitor aims a football past a moving goalkeeper at one of four boards in the goal, and the corner they score in opens a separate page: projects, research, experience or contact. A floodlit night pitch in deep purple with lilac light and champagne details. Also known as a football portfolio game, interactive CV or developer portfolio.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400;1,500&family=Sora:wght@300;400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#180f2b;--ink:#f3ecff;--soft:#bfb0d9;--line:#f3ecff33;--pitch:#2a1a4d;--stripe:#321f5b;--red:#c7a0ff;--redtx:#d3b4ff;--dk:#170b2a;--sky:#0e0819;--sky2:#3d2870;--stand:#120a22}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 Sora,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig,.links b{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-variant-numeric:lining-nums}
+h1,h2,h3,.fig{font-weight:400;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,56px)}h3{font-size:21px;font-weight:500;letter-spacing:-.005em;line-height:1.2}p{margin:0;max-width:68ch}
+.band{padding:clamp(64px,10vw,136px) max(7vw,22px)}.in{max-width:1040px;margin:auto}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(7vw,22px)}
+header .in{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header a{font-weight:400;font-size:15px;text-decoration:none;min-height:52px;display:inline-flex;align-items:center}
+nav{display:flex;gap:clamp(12px,2.4vw,28px)}nav a:hover,nav a[aria-current]{color:var(--redtx)}nav a[aria-current]{box-shadow:inset 0 -4px var(--red)}
+body{display:flex;flex-direction:column;min-height:100vh}main{flex:1;display:flex;flex-direction:column}
+body[data-v] main>section,body[data-v]:not([data-v=pitch]) .home{display:none}body[data-v] main>section.on{display:block;flex:1}
+#wipe{position:fixed;inset:0;z-index:9;pointer-events:none;visibility:hidden}
+.next{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(56px,8vw,104px)}.next a{border-radius:4px;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid;font-weight:600;font-size:14px;text-decoration:none}.next a:first-child{background:var(--red);border-color:var(--red);color:var(--dk)}.next a:hover{text-decoration:underline}
+@media(max-width:560px){header .me{display:none}nav{width:100%;justify-content:space-between}nav a{font-size:14px}}
+.top{padding:clamp(32px,5vw,60px) max(7vw,22px)}
+.top .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 40px;align-items:end}
+.top h1{font-size:clamp(36px,5vw,56px)}
+@media(max-width:1100px){.top .in{grid-template-columns:minmax(0,1fr)}}
+.game{position:relative;background:var(--pitch)}
+.game svg{display:block;width:100%;height:clamp(350px,calc(100vh - 310px),640px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+@media(max-width:600px){.game svg{height:min(430px,112vw)}}
+.tgt{cursor:pointer;outline:none}.tgt rect{fill:#180f2be6;stroke:var(--red);stroke-width:3}.tgt text{fill:#fff;font:600 20px Sora,Arial,sans-serif;text-anchor:middle;pointer-events:none}
+.tgt:hover rect,.tgt:focus-visible rect{fill:#5a3a96;stroke-width:5}.tgt.hit rect{fill:var(--red)}.tgt.hit text{fill:var(--dk)}
+#ball{cursor:grab}
+.say{background:#0e0819;color:var(--ink);padding:16px max(7vw,22px)}
+.say .in{display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:space-between;align-items:center;min-height:32px}
+.say p{font-size:14px}.say b{font-weight:400;font-size:15px;color:var(--redtx);font-variant-numeric:tabular-nums}
+</style>
+<header><div class="in"><a class="me" href="#pitch">Inan Rahman Shadid</a><nav aria-label="Sections"><a href="#projects">Projects</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></div></header>
+<main>
+<div class="top home"><div class="in"><h1>Inan Rahman Shadid</h1><p>Computer Science co-op student at the University of Waterloo, from Dhaka. I like building apps, automation and AI tools in Python, C and C++. Score a penalty to open a page, or use the menu.</p></div></div>
+
+<div class="game home"><svg id="g" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" role="group" aria-label="Penalty shootout. Choose a board in the goal to shoot at it.">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+<pattern id="net" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 0L20 20M20 0L0 20" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/></pattern>
+<radialGradient id="bg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".65" stop-color="#f3f0f8"/><stop offset="1" stop-color="#b3aac6"/></radialGradient>
+<clipPath id="bc"><circle r="27"/></clipPath></defs>
+<rect x="-1000" y="-400" width="3200" height="800" fill="url(#sk)"/>
+<path d="M-600 210Q600 -30 1800 210V350H-600Z" fill="var(--stand)"/><path d="M-600 194Q600 -46 1800 194V218Q600 -22 -600 218Z" fill="#c7a0ff"/>
+<g id="crowd"></g><g fill="#f3ecff"><path d="M150 40L-60 640H420Z" opacity=".07"/><path d="M1050 40L780 640H1260Z" opacity=".07"/><path d="M150 40L330 640H760Z" opacity=".05"/><path d="M1050 40L440 640H870Z" opacity=".05"/></g><g><path d="M146 40V200M1054 40V200" stroke="#3d2870" stroke-width="8"/><rect x="100" y="18" width="100" height="44" rx="4" fill="#3d2870"/><rect x="1000" y="18" width="100" height="44" rx="4" fill="#3d2870"/><path d="M116 31h0.1M138 31h0.1M160 31h0.1M182 31h0.1M116 49h0.1M138 49h0.1M160 49h0.1M182 49h0.1M1016 31h0.1M1038 31h0.1M1060 31h0.1M1082 31h0.1M1016 49h0.1M1038 49h0.1M1060 49h0.1M1082 49h0.1" stroke="#fff" stroke-width="14" stroke-linecap="round"/></g>
+<rect x="-1000" y="322" width="3200" height="50" fill="#0e0819"/><path d="M-1000 322H2200" stroke="#f3ecff" stroke-opacity=".5" stroke-width="2"/><g id="ads" font-family="Playfair Display,Georgia,serif" font-style="italic" font-size="28" fill="#f3ecff" text-anchor="middle"></g>
+<rect x="-1000" y="370" width="3200" height="270" fill="var(--pitch)"/>
+<g fill="var(--stripe)"><path d="M-1000 390H2200V420H-1000ZM-1000 460H2200V510H-1000ZM-1000 570H2200V640H-1000Z"/></g>
+<path d="M-360 404L-5560 640M-336 404L-5406 640M-312 404L-5252 640M-288 404L-5098 640M-264 404L-4944 640M-240 404L-4790 640M-216 404L-4636 640M-192 404L-4482 640M-168 404L-4328 640M-144 404L-4174 640M-120 404L-4020 640M-96 404L-3866 640M-72 404L-3712 640M-48 404L-3558 640M-24 404L-3404 640M0 404L-3250 640M24 404L-3096 640M48 404L-2942 640M72 404L-2788 640M96 404L-2634 640M120 404L-2480 640M144 404L-2326 640M168 404L-2172 640M192 404L-2018 640M216 404L-1864 640M240 404L-1710 640M264 404L-1556 640M288 404L-1402 640M312 404L-1248 640M336 404L-1094 640M360 404L-940 640M384 404L-786 640M408 404L-632 640M432 404L-478 640M456 404L-324 640M480 404L-170 640M504 404L-16 640M528 404L138 640M552 404L292 640M576 404L446 640M600 404L600 640M624 404L754 640M648 404L908 640M672 404L1062 640M696 404L1216 640M720 404L1370 640M744 404L1524 640M768 404L1678 640M792 404L1832 640M816 404L1986 640M840 404L2140 640M864 404L2294 640M888 404L2448 640M912 404L2602 640M936 404L2756 640M960 404L2910 640M984 404L3064 640M1008 404L3218 640M1032 404L3372 640M1056 404L3526 640M1080 404L3680 640M1104 404L3834 640M1128 404L3988 640M1152 404L4142 640M1176 404L4296 640M1200 404L4450 640M1224 404L4604 640M1248 404L4758 640M1272 404L4912 640M1296 404L5066 640M1320 404L5220 640M1344 404L5374 640M1368 404L5528 640M1392 404L5682 640M1416 404L5836 640M1440 404L5990 640M1464 404L6144 640M1488 404L6298 640M1512 404L6452 640M1536 404L6606 640M1560 404L6760 640M-1000 430H2200M-1000 470H2200M-1000 530H2200M-1000 610H2200" stroke="#a98bea" stroke-opacity=".2" stroke-width="1.5"/><g fill="none" stroke="#f3ecff" stroke-opacity=".95" stroke-width="5"><path d="M-1000 404H2200M270 404L180 505H1020L930 404"/></g>
+<ellipse cx="600" cy="592" rx="13" ry="5" fill="#fff"/>
+<path d="M350 404V190H850V404L810 385V215H390V385Z" fill="#fff" fill-opacity=".1"/><rect x="350" y="190" width="500" height="214" fill="url(#net)"/>
+<g id="boards"></g>
+<g id="kp"><ellipse cy="404" rx="52" ry="8" fill="#000" opacity=".25"/><g id="kb">
+<path d="M-14 345L-24 400M14 345L24 400" stroke="#f3ecff" stroke-width="17" stroke-linecap="round"/><path d="M-24 380V398M24 380V398" stroke="#f3d9a4" stroke-width="15"/><path d="M-34 403H-16M16 403H34" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+<path id="arm" d="M-24 284L-58 250M24 284L58 250" stroke="#f3d9a4" stroke-width="17" stroke-linecap="round"/>
+<path d="M-30 274Q0 262 30 274L25 352H-25Z" fill="#f3d9a4"/><path d="M8 266Q22 268 30 274L25 352H10Z" fill="#d6b577"/><text y="322" text-anchor="middle" font-family="Sora,Arial,sans-serif" font-weight="600" font-size="32" fill="#170b2a">1</text>
+<circle cx="-60" cy="247" r="13" fill="#fff" stroke="#1b2a3a" stroke-width="3"/><circle cx="60" cy="247" r="13" fill="#fff" stroke="#1b2a3a" stroke-width="3"/>
+<rect x="-8" y="248" width="16" height="20" fill="#9c6640"/><circle cy="237" r="20" fill="#b5794d"/><path d="M-21 236Q-22 212 0 212Q22 212 21 236Q10 224 -4 226Q-16 227 -21 236Z" fill="#20150f"/><circle cx="-7" cy="239" r="2.4"/><circle cx="7" cy="239" r="2.4"/><path d="M-6 247Q0 251 6 247" fill="none" stroke="#5a2f18" stroke-width="2"/>
+</g></g>
+<path d="M350 408V190H850V408" fill="none" stroke="#c9c0dc" stroke-width="13"/><path d="M348 408V188H852V408" fill="none" stroke="#fff" stroke-width="9"/>
+<path id="aim" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="3 13" stroke-linecap="round"/><circle id="cross" r="17" fill="none" stroke="#fff" stroke-width="5" visibility="hidden"/>
+<g id="conf"></g>
+<ellipse id="sh" cx="600" cy="594" rx="28" ry="7" fill="#000" opacity=".28"/>
+<g id="ball" transform="translate(600 566)"><circle r="46" fill="transparent"/><circle r="27" fill="url(#bg)"/><g id="spin" clip-path="url(#bc)" fill="#1c1230" stroke="#1c1230" stroke-width="2"><path d="M0-10L9.500-3L6 8H-6L-9.500-3Z"/><path d="M0-10V-20M9.500-3L19-6M6 8L12 16M-6 8L-12 16M-9.500-3L-19-6"/><path d="M-8-28L0-19L8-28ZM19-7L29-12V6ZM12 15L24 16L10 28ZM-12 15L-24 16L-10 28ZM-19-7L-29-12V6Z"/></g><circle r="27" fill="none" stroke="#8478a0" stroke-width="1.500"/></g>
+</svg></div>
+<div class="say home"><div class="in"><p id="msg" aria-live="polite">Wait for the keeper to move, then tap a board or drag the ball. The corner you score in opens that page.</p><b id="score">Goals 0, saves 0</b></div></div>
+
+<style>
+.empty{margin-top:clamp(48px,7vw,88px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(40px,8vw,110px);align-items:center}
+.empty svg{width:100%;height:auto;display:block}.empty h3{font-size:clamp(27px,3.2vw,36px);font-weight:400;line-height:1.12;margin-bottom:18px}
+.soft{color:var(--soft)}
+@media(max-width:760px){.empty{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="projects"><div class="in"><h2>Projects</h2><div class="empty">
+<svg viewBox="0 0 600 330" role="img" aria-label="An empty goal under a floodlight, with the ball waiting on the grass"><path d="M300 -40L20 330H580Z" fill="#f3ecff" opacity=".06"/><path d="M0 270H600V330H0Z" fill="#321f5b"/><path d="M70 270L110 250V72H490V250L530 270" fill="none" stroke="#f3ecff" stroke-opacity=".35" stroke-width="2"/><path d="M110 72L70 50M490 72L530 50" stroke="#f3ecff" stroke-opacity=".35" stroke-width="2"/><path d="M148 72V250M186 72V250M224 72V250M262 72V250M300 72V250M338 72V250M376 72V250M414 72V250M452 72V250M110 108H490M110 143H490M110 179H490M110 215H490M110 250H490" stroke="#f3ecff" stroke-opacity=".28" stroke-width="1.500"/><path d="M70 272V48H530V272" fill="none" stroke="#fff" stroke-width="9"/><path d="M0 272H600" stroke="#f3ecff" stroke-width="3"/><ellipse cx="300" cy="316" rx="25" ry="5" fill="#0e0819" opacity=".6"/><g transform="translate(300 292)"><circle r="23" fill="#f3d9a4"/><path d="M0-9L8.500-3L5 7H-5L-8.500-3Z" fill="#170b2a"/><path d="M0-9V-22M8.500-3L21-7M5 7L14 18M-5 7L-14 18M-8.500-3L-21-7" stroke="#170b2a" stroke-width="2.500"/></g></svg>
+<div><h3>Nothing in the net yet</h3><p>I'm working on my first builds in AI, apps and automation. Each one will go up here as I finish it.</p></div>
+</div><div class="next"><a href="#pitch">Back to the pitch</a><a href="#research">Next: Research</a></div></div></section>
+
+<style>
+#research{background:#1e1139}#high-school{background:#180f2b}
+.rs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(48px,5.5vw,76px);margin-top:clamp(48px,7vw,84px)}
+.rs article{display:grid;align-content:start;gap:12px}.rs h3{font-size:23px;margin-top:20px}.rs svg{border-radius:4px}.rs svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.rs{grid-template-columns:minmax(0,1fr)}.rs svg{max-width:340px}}
+</style>
+<section class="band" id="research"><div class="in"><h2>Research</h2><p style="margin-top:20px">Published work I have studied and written about at Waterloo, all of it on where AI helps and where it fails.</p><div class="rs">
+<article><svg viewBox="0 0 300 280" aria-hidden="true"><rect width="300" height="280" fill="#2f1b5c"/><circle cx="150" cy="140" r="118" fill="#3b2374"/><circle cx="150" cy="140" r="82" fill="#482c8b"/><g fill="none" stroke="#c7a0ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M150 62V84M96 210H204M108 210V228M192 210V228"/><circle cx="150" cy="56" r="6"/><rect x="92" y="84" width="116" height="84" rx="12" fill="#1e1139"/><path d="M106 168V210M194 168V210M92 118H76V148H92M208 118H224V148H208"/><circle cx="110" cy="238" r="14" fill="#1e1139"/><circle cx="150" cy="238" r="14" fill="#1e1139"/><circle cx="190" cy="238" r="14" fill="#1e1139"/><path d="M36 100Q22 140 36 180M54 112Q44 140 54 168M264 100Q278 140 264 180M246 112Q256 140 246 168"/></g><circle cx="128" cy="118" r="8" fill="#f3d9a4"/><circle cx="172" cy="118" r="8" fill="#f3d9a4"/><path d="M130 146H170" stroke="#f3d9a4" stroke-width="4" stroke-linecap="round"/><path d="M150 172L176 182V204Q176 224 150 236Q124 224 124 204V182Z" fill="#f3d9a4"/><path d="M138 203L147 213L163 193" fill="none" stroke="#1e1139" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Catching attacks on robots</h3><p>A grant proposal built on a neural network that detects man-in-the-middle attacks on military ground robots running ROS.</p><p class="soft">Based on Santoso &amp; Finn, IEEE Transactions on Dependable and Secure Computing, 2024</p></article>
+<article><svg viewBox="0 0 300 280" aria-hidden="true"><rect width="300" height="280" fill="#2f1b5c"/><circle cx="150" cy="140" r="118" fill="#3b2374"/><circle cx="150" cy="140" r="82" fill="#482c8b"/><g fill="none" stroke="#c7a0ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M40 52H156V112H92L70 132V112H40Z" fill="#1e1139"/><path d="M144 92H260V152H232V172L210 152H144Z" fill="#1e1139"/><path d="M58 172H188V232H122L100 252V232H58Z" fill="#1e1139"/></g><g font-family="Playfair Display,Georgia,serif" font-style="italic" font-size="29" fill="#f3ecff" text-anchor="middle"><text x="98" y="92">Paris</text><text x="202" y="132">Rome</text><text x="123" y="212">Lyon</text></g><circle cx="232" cy="222" r="28" fill="#f3d9a4"/><path d="M222 215Q223 205 233 205Q243 206 242 215Q241 221 232 224V230" fill="none" stroke="#1e1139" stroke-width="5" stroke-linecap="round"/><circle cx="232" cy="239" r="3.500" fill="#1e1139"/></svg><h3>When chatbots make things up</h3><p>A plain-language report on spotting AI hallucinations by measuring how much a model's answers disagree in meaning.</p><p class="soft">Based on Farquhar et al., Nature, 2024</p></article>
+<article><svg viewBox="0 0 300 280" aria-hidden="true"><rect width="300" height="280" fill="#2f1b5c"/><circle cx="150" cy="140" r="118" fill="#3b2374"/><circle cx="150" cy="140" r="82" fill="#482c8b"/><g stroke="#c7a0ff" stroke-width="3"><path d="M52 176V236M92 150V214M132 164V226M172 116V186M212 128V194M252 70V148"/></g><g stroke="#c7a0ff" stroke-width="3" fill="#1e1139"><rect x="42" y="190" width="20" height="32"/><rect x="82" y="164" width="20" height="34" fill="#c7a0ff"/><rect x="122" y="178" width="20" height="34"/><rect x="162" y="130" width="20" height="42" fill="#c7a0ff"/><rect x="202" y="142" width="20" height="38"/><rect x="242" y="84" width="20" height="48" fill="#c7a0ff"/></g><path d="M36 168Q92 120 132 134T212 84T270 36" fill="none" stroke="#f3d9a4" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/><path d="M270 36L252 40M270 36L264 54" stroke="#f3d9a4" stroke-width="4" stroke-linecap="round"/></svg><h3>Can ChatGPT read the market?</h3><p>A group science poster on whether a language model can forecast stock price movements. I presented the introduction.</p><p class="soft">Based on Lopez-Lira &amp; Tang, Journal of Financial Economics, 2026</p></article>
+</div><div class="next"><a href="#pitch">Back to the pitch</a><a href="#experience">Next: Experience</a></div></div></section>
+
+<style>
+#experience{background:var(--pitch);color:#fff}
+.rows{margin-top:24px;border-top:1px solid}.in>h3{font-size:26px;font-weight:400;margin-top:clamp(52px,7vw,84px)}main>section{scroll-margin-top:200px}main>#high-school{scroll-margin-top:52px}.jump{margin-top:16px}
+.rows article{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,1.3fr);gap:8px 48px;align-items:center;padding:36px 0;border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.rows .fig{font-size:34px;line-height:1.1}.rows .fig{color:var(--redtx)}.rows small{display:block;font-size:13px;opacity:.85}
+.cups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:64px}.cups p{margin-top:4px}
+@media(max-width:760px){.rows article{grid-template-columns:minmax(0,1fr)}.cups{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="experience"><div class="in"><h2>Experience</h2><p class="jump">Looking for school activities? <a href="#high-school">Go to high school</a></p>
+<h3>Work and community</h3><div class="rows" id="work"></div></div></section>
+<section class="band" id="high-school" data-with="experience"><div class="in"><h2>High school</h2><div class="rows" id="school" style="margin-top:clamp(36px,5vw,60px)"></div>
+<div class="cups"><div><h3>The Daily Star Award</h3><p>National award for 6 or more As in the IGCSE exams</p></div><div><h3>Academic Honour Roll</h3><p>Top 5% of class, with a merit fee waiver for 6 A*s</p></div></div><div class="next"><a href="#pitch">Back to the pitch</a><a href="#contact">Next: Contact</a></div></div></section>
+
+<style>
+#contact{background:#26124f;color:var(--ink)}.kit{display:block;width:100%;height:auto;max-height:220px;margin:0 0 clamp(48px,7vw,88px)}#contact h2{font-size:clamp(38px,6vw,70px);max-width:15ch}
+#contact p{margin-top:24px;font-size:16px}.mail{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:44px}
+.mail a{font:400 clamp(18px,2.6vw,27px)/1.3 Sora,Arial,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+button{font:600 14px Sora,Arial,sans-serif;min-height:48px;padding:0 22px;border:0;border-radius:4px;background:var(--red);color:var(--dk);cursor:pointer}button:hover{background:#dcc2ff}
+.next a:focus-visible{outline-color:currentColor}
+.links{list-style:none;margin:clamp(56px,7vw,88px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}.links a{display:block;border-top:1px solid;padding:14px 0 18px;text-decoration:none}.links b{display:block;font-weight:500;font-size:21px;line-height:1.5}.links b{color:var(--redtx)}.links span{font-size:14px;overflow-wrap:anywhere}.links a:hover span{text-decoration:underline}
+@media(max-width:760px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer{background:#0e0819;color:var(--ink);font-size:14px;padding:32px max(7vw,22px)}footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}footer a{min-height:44px;display:inline-flex;align-items:center}
+</style>
+<section class="band" id="contact"><div class="in"><svg class="kit" viewBox="0 0 1000 236" role="img" aria-label="Five football shirts in a row, with number 10, Inan, lit up in the middle"><path d="M0 40H1000" stroke="#7d5cc9" stroke-width="3"/><path d="M100 40V54M260 40V54M740 40V54M900 40V54" stroke="#7d5cc9" stroke-width="3"/><g transform="translate(100 120)"><path d="M-34-60L-14-68Q0-54 14-68L34-60L66-34L48-8L36-18V64H-36V-18L-48-8L-66-34Z" fill="#3f2580" stroke="#7d5cc9" stroke-width="2"/><path d="M10-62L14-68L34-60L66-34L48-8L36-18V64H14Z" fill="#33196b"/><text y="30" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-size="50" fill="#c7a0ff">4</text></g><g transform="translate(260 120)"><path d="M-34-60L-14-68Q0-54 14-68L34-60L66-34L48-8L36-18V64H-36V-18L-48-8L-66-34Z" fill="#3f2580" stroke="#7d5cc9" stroke-width="2"/><path d="M10-62L14-68L34-60L66-34L48-8L36-18V64H14Z" fill="#33196b"/><text y="30" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-size="50" fill="#c7a0ff">7</text></g><g transform="translate(740 120)"><path d="M-34-60L-14-68Q0-54 14-68L34-60L66-34L48-8L36-18V64H-36V-18L-48-8L-66-34Z" fill="#3f2580" stroke="#7d5cc9" stroke-width="2"/><path d="M10-62L14-68L34-60L66-34L48-8L36-18V64H14Z" fill="#33196b"/><text y="30" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-size="50" fill="#c7a0ff">9</text></g><g transform="translate(900 120)"><path d="M-34-60L-14-68Q0-54 14-68L34-60L66-34L48-8L36-18V64H-36V-18L-48-8L-66-34Z" fill="#3f2580" stroke="#7d5cc9" stroke-width="2"/><path d="M10-62L14-68L34-60L66-34L48-8L36-18V64H14Z" fill="#33196b"/><text y="30" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-size="50" fill="#c7a0ff">11</text></g><path d="M500 -30L330 236H670Z" fill="#f3ecff" opacity=".07"/><g transform="translate(500 112) scale(1.36)"><path d="M-34-60L-14-68Q0-54 14-68L34-60L66-34L48-8L36-18V64H-36V-18L-48-8L-66-34Z" fill="#f3d9a4"/><path d="M12-65L14-68L34-60L66-34L48-8L36-18V64H16Z" fill="#dcc08a"/><g text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" fill="#26124f"><text y="-18" font-size="19">Inan</text><text y="38" font-size="54">10</text></g></g></svg><h2>Your team is one player short</h2><p>I'm open to co-op roles in software development, AI/ML and automation. I'm also up for a game of football or cricket.</p><div class="mail"><a href="mailto:inanrahman979@gmail.com">inanrahman979@gmail.com</a><button id="copy">Copy email</button></div><ul class="links"><li><a href="https://www.linkedin.com/in/inan-rahman-shadid/" target="_blank" rel="noopener"><b>LinkedIn</b><span>inan-rahman-shadid</span></a></li><li><a href="https://github.com/InanShadid" target="_blank" rel="noopener"><b>GitHub</b><span>InanShadid</span></a></li><li><a href="https://leetcode.com/u/InanShadid_07/" target="_blank" rel="noopener"><b>LeetCode</b><span>InanShadid_07</span></a></li><li><a href="https://www.instagram.com/inan.rs_07/" target="_blank" rel="noopener"><b>Instagram</b><span>inan.rs_07</span></a></li></ul><div class="next"><a href="#pitch">Back to the pitch</a></div></div></section>
+</main><div id="wipe" aria-hidden="true"></div>
+<footer><div class="in"><span>Inan Rahman Shadid, Waterloo and Dhaka</span><a href="#pitch">Back to the pitch</a></div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),set=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])},calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rows=(id,a)=>$(id).innerHTML=a.map(r=>`<article><div><span class="fig">${r[0]}</span><small>${r[1]}</small></div><div><h3>${r[2].replace('&','&amp;')}</h3><small>${r[3]}</small></div><p>${r[4]}</p></article>`).join('');
+rows('work',[
+['Now','current role','Vice President','BSA, University of Waterloo','Organize events that bring Bangladeshi students together on campus and help new people feel at home.'],
+['100k+','social media reach','Project Manager & Lead Tech Adviser','House of Dhaka','Oversee strategy and creative execution, and manage Arka Studio.'],
+['Selected','competitive entry','Intern','Shanta Group','Saw corporate governance and operations up close and analyzed real business processes.'],
+['50+','families supported','Co-Founder','Ektara, a non-profit','Raised $1,000+ and coordinated volunteers for food security and social welfare.']]);
+rows('school',[
+['150+','students taught','Vice President','Coding and Graphics Club','Led 8 technical workshops and organized 8 school hackathons and game jams.'],
+['100+','members guided','General Secretary','Startup Club','Ran 10+ sessions on ideation, product development and pitching.'],
+['$2,000','raised for charity','Head of Finance','GlenFest and GirlUp Charity Fest 2025','Directed finances and sponsorships for events with 2,000+ attendees.'],
+['25+','tournaments won','Team Captain','Football, cricket and handball','Led three junior varsity teams in inter-school competition.'],
+['20+','juniors tutored','Mathematics and Physics Tutor','Paid, AS level','Wrote exercises around what each student was finding hard.']]);
+let c='';const cols=['#f3d9a4','#f3ecff','#a98bea','#6a4bb0','#43307a'];
+for(let r=0;r<7;r++)for(let i=-50;i<111;i++){const x=i*20+(r%2)*10,y=142+r*27-52*(1-((x-600)/600)**2);c+=`<circle cx="${x}" cy="${y.toFixed(0)}" r="5" fill="${cols[(i*7+r*3+(i*r)%5+1000)%5]}" opacity="${.35+r*.08}"/>`}
+$('crowd').innerHTML=c;$('ads').innerHTML=[['Python',90],['C++',250],['Automation',960],['AI/ML',1120],['Apps',-80],['C',-230],['Football',1300],['Cricket',1480]].map(a=>`<text x="${a[1]}" y="357">${a[0]}</text>`).join('');
+const T=[['projects','Projects',435,236],['research','Research',765,236],['experience','Experience',435,352],['contact','Contact',765,352]];
+$('boards').innerHTML=T.map((t,i)=>`<g class="tgt" data-i="${i}" role="button" tabindex="0" aria-label="Shoot at ${t[1]}"><rect x="${t[2]-68}" y="${t[3]-32}" width="136" height="64" rx="6"/><text x="${t[2]}" y="${t[3]+9}">${t[1]}</text></g>`).join('');
+const B={x:600,y:566},g=$('g');let kx=600,ph=0,shot=null,goals=0,saves=0,last=0,seen=true,drag=null,timer=0;
+const place=(x,y,s,r)=>{set($('ball'),{transform:`translate(${x} ${y}) scale(${s})`});set($('spin'),{transform:`rotate(${r})`})};
+const say=m=>$('msg').textContent=m;
+const reset=()=>{shot=null;place(B.x,B.y,1,0);set($('sh'),{visibility:'visible'});set($('kb'),{transform:''});$('conf').innerHTML=''};
+function shoot(x,y){if(shot)return;clearTimeout(timer);shot={x,y,t:0};say('Shot!');set($('sh'),{visibility:'hidden'});if(calm)end()}
+function end(){const {x,y}=shot;shot.done=1;place(x,y,.55,300);
+ const on=x>358&&x<842&&y>198&&y<400,save=!calm&&on&&Math.abs(kx-x)<66;let wait=1100;
+ if(!on)say(y<=198?'Over the bar. Drag a little shorter.':'Wide. Line it up and go again.');
+ else if(save){saves++;say('Saved! Shoot when the keeper is on the other side.');set($('kb'),{transform:`rotate(${(x-kx)/3} 0 400)`})}
+ else{goals++;const i=(y>294?2:0)+(x>600?1:0);
+  $('conf').innerHTML=Array.from({length:36},(_,k)=>{const a=k*2.4,d=40+k*5;return`<rect x="${x+Math.cos(a)*d}" y="${y+Math.sin(a)*d*.7}" width="11" height="7" fill="${cols[k%4]}" transform="rotate(${k*40} ${x+Math.cos(a)*d} ${y+Math.sin(a)*d*.7})"/>`}).join('');
+  {const e=document.querySelectorAll('.tgt')[i];e.classList.add('hit');const n=document.querySelectorAll('.tgt.hit').length;
+   say(n==4?'Goal! All four boards hit. Full time.':`Goal! Opening ${T[i][1]}.`);setTimeout(()=>wipe(T[i][0],x,y),650);wait=1700}}
+ $('score').textContent=`Goals ${goals}, saves ${saves}`;timer=setTimeout(reset,wait)}
+function tick(n){const dt=Math.min(40,n-last);last=n;
+ if(seen&&!(shot&&shot.done)){ph+=dt*.0021;kx=600+Math.sin(ph)*168;set($('kp'),{transform:`translate(${kx} 0)`});set($('kb'),{transform:`rotate(${Math.cos(ph)*7} 0 400)`});
+  if(shot){shot.t+=dt/430;const t=Math.min(1,shot.t),e=1-(1-t)**1.6;place(B.x+(shot.x-B.x)*e,B.y+(shot.y-B.y)*e-Math.sin(t*Math.PI)*26,1-.45*e,t*300);if(t>=1)end()}}
+ requestAnimationFrame(tick)}
+set($('kp'),{transform:'translate(600 0)'});if(!calm)requestAnimationFrame(tick);
+const fit=()=>{const a=g.clientWidth/g.clientHeight;if(!(a>0))return;const H=Math.max(520,545/a),W=H*a;set(g,{viewBox:`${600-W/2} ${640-H} ${W} ${H}`})};
+const ro=new ResizeObserver(fit);ro.observe(g);fit();
+const io=new IntersectionObserver(e=>seen=e[0].isIntersecting);io.observe(g);
+document.querySelectorAll('.tgt').forEach((e,i)=>{e.onclick=()=>shoot(T[i][2],T[i][3]);e.onkeydown=k=>{if(k.key=='Enter'||k.key==' '){k.preventDefault();shoot(T[i][2],T[i][3])}}});
+const V=['pitch','projects','research','experience','contact'];
+const show=()=>{const h=location.hash.slice(1),hs=h=='high-school',v=hs?'experience':V.includes(h)?h:'pitch';document.body.dataset.v=v;
+ document.querySelectorAll('main>section').forEach(e=>e.classList.toggle('on',e.id==v||e.dataset.with==v));
+ document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));hs?$(h).scrollIntoView():scrollTo(0,0)};
+addEventListener('hashchange',show);show();
+function wipe(v,x,y){const go=()=>{location.hash=v;show()},w=$('wipe');if(calm)return go();
+ const p=new DOMPoint(x,y).matrixTransform(g.getScreenCTM()),at=`${p.x}px ${p.y}px`;
+ w.style.background=v=='projects'?'var(--red)':getComputedStyle($(v)).backgroundColor;w.style.visibility='visible';
+ w.animate({clipPath:[`circle(0px at ${at})`,`circle(150vmax at ${at})`]},{duration:480,easing:'ease-in',fill:'forwards'}).onfinish=a=>{go();
+  w.animate({opacity:[1,0]},{duration:260}).onfinish=()=>{w.style.visibility='hidden';w.getAnimations().forEach(q=>q.cancel())}}}
+const pt=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(g.getScreenCTM().inverse());
+$('ball').addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+$('ball').onpointerdown=e=>{if(shot)return;drag=pt(e);$('ball').setPointerCapture(e.pointerId)};
+$('ball').onpointermove=e=>{if(!drag)return;const p=pt(e),dx=p.x-drag.x,dy=p.y-drag.y,k=dy<0?1:-1;drag.a=Math.hypot(dx,dy)>22?{x:Math.max(300,Math.min(900,B.x+dx*k*1.7)),y:Math.max(150,Math.min(390,B.y-Math.abs(dy)*1.7))}:null;
+ if(drag.a){set($('aim'),{d:`M${B.x} ${B.y-34}L${drag.a.x} ${drag.a.y}`});set($('cross'),{cx:drag.a.x,cy:drag.a.y,visibility:'visible'})}else clear()};
+const clear=()=>{set($('aim'),{d:''});set($('cross'),{visibility:'hidden'})};
+$('ball').onpointerup=()=>{const a=drag&&drag.a;drag=null;clear();if(a)shoot(a.x,a.y)};$('ball').onpointercancel=()=>{drag=null;clear()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText('inanrahman979@gmail.com');$('copy').textContent='Copied'}catch{$('copy').textContent='Select the address to copy'}setTimeout(()=>$('copy').textContent='Copy email',2000)};
+}</script></body></html>
